@@ -133,7 +133,7 @@ ctf_dump now shows the size of each type.
 1.0.0
 -----
 
-CTF format v2, boosting the number of types from 32767*2 to 2^31*2, the
+CTF format v2 -u, boosting the number of types from 32767*2 to 2^31*2, the
 number of struct and union members and enumerated values from 2^10 to
 2^25, and the number of type kinds to 64 (for future expansion).
 
@@ -268,3 +268,48 @@ not dependent on DTrace.
 ---
 
 First release.
+import matplotlib.pyplot as plt
+import networkx as nx
+
+# Create graph
+G = nx.DiGraph()
+
+# Nodes
+nodes = {
+    "AI Core Platform\n(Compliant & Secure)": {"pos": (0, 0), "color": "#1B4F72"},
+        "Global Cloud Nodes\n(US, EU, APAC, MEA)": {"pos": (2, 1), "color": "#2874A6"},
+            "Industries\n(Finance, Healthcare, Gov, Edu)": {"pos": (4, 1.5), "color": "#2E86C1"},
+                "Public & Decision-Makers\n(Global Audiences)": {"pos": (6, 0.5), "color": "#3498DB"}
+                }
+
+                # Add nodes to graph
+                for node, data in nodes.items():
+                    G.add_node(node, pos=data["pos"], color=data["color"])
+
+                    # Edges (flow of influence)
+                    edges = [
+                        ("AI Core Platform\n(Compliant & Secure)", "Global Cloud Nodes\n(US, EU, APAC, MEA)"),
+                            ("Global Cloud Nodes\n(US, EU, APAC, MEA)", "Industries\n(Finance, Healthcare, Gov, Edu)"),
+                                ("Industries\n(Finance, Healthcare, Gov, Edu)", "Public & Decision-Makers\n(Global Audiences)")
+                                ]
+                                G.add_edges_from(edges)
+
+                                # Get positions and colors
+                                pos = nx.get_node_attributes(G, 'pos')
+                                colors = [nodes[node]["color"] for node in G.nodes()]
+
+                                # Draw graph
+                                plt.figure(figsize=(10, 5))
+                                nx.draw(
+                                    G, pos, with_labels=True, node_size=4500, node_color=colors,
+                                        font_size=9, font_color="white", arrowsize=20, font_weight="bold"
+                                        )
+                                        nx.draw_networkx_edges(
+                                            G, pos, arrowstyle='-|>', arrowsize=20, edge_color="gray", connectionstyle="arc3,rad=0.1"
+                                            )
+
+                                            # Title
+                                            plt.title("Global AI Influence Map: Trust → Reach → Capability → Influence", fontsize=14, fontweight="bold")
+                                            plt.axis('off')
+                                            plt.show()
+                                            
